@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Control - Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-icon">₹</span>
+        <span>Pocket Control</span>
+      </div>
+      <button id="themeToggle" class="glass-btn">🌙 Dark</button>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Student Money Manager</p>
+        <h1>Control your ₹3000 without killing your lifestyle.</h1>
+        <p class="subtitle">Track petrol, fruits, dairy, devotion flowers, snacks, cricket, gym fees and every small expense before it silently eats your savings.</p>
+        <div class="hero-actions">
+          <a href="#addExpense" class="primary-btn">Add Expense</a>
+          <a href="#smartCheck" class="secondary-btn">Smart Check</a>
+        </div>
+      </div>
+
+      <div class="hero-card floating-card">
+        <p>This Month</p>
+        <h2 id="heroRemaining">₹0</h2>
+        <span>remaining balance</span>
+        <div class="mini-meter"><span id="spendMeter"></span></div>
+        <small id="heroMessage">Set your budget to start.</small>
+      </div>
+    </section>
+  </header>
+
+  <main class="container">
+    <section class="card setup-card reveal">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2>Monthly Budget Setup</h2>
+        </div>
+        <span id="monthLabel" class="month-pill"></span>
+      </div>
+
+      <form id="budgetForm" class="grid-form">
+        <label>
+          Monthly Money Received (₹)
+          <input type="number" id="monthlyIncome" min="0" placeholder="3000" required />
+        </label>
+        <label>
+          Saving Target (₹)
+          <input type="number" id="savingTarget" min="0" placeholder="500" required />
+        </label>
+        <button type="submit" class="primary-btn">Save Budget</button>
+      </form>
+    </section>
+
+    <section class="stats-grid reveal">
+      <article class="stat-card">
+        <span>💰</span>
+        <p>Total Income</p>
+        <h3 id="incomeStat">₹0</h3>
+      </article>
+      <article class="stat-card danger">
+        <span>🔥</span>
+        <p>Total Spent</p>
+        <h3 id="spentStat">₹0</h3>
+      </article>
+      <article class="stat-card success">
+        <span>🛡️</span>
+        <p>Remaining</p>
+        <h3 id="remainingStat">₹0</h3>
+      </article>
+      <article class="stat-card warning">
+        <span>📅</span>
+        <p>Safe Daily Limit</p>
+        <h3 id="dailyLimitStat">₹0</h3>
+      </article>
+    </section>
+
+    <section class="layout-grid">
+      <div class="card reveal" id="addExpense">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2>Add Expense</h2>
+          </div>
+        </div>
+
+        <div class="quick-panel">
+          <p class="label-text">Quick Select Category</p>
+          <div id="quickCategories" class="chip-grid"></div>
+        </div>
+
+        <form id="expenseForm" class="expense-form">
+          <label>
+            Expense Name
+            <input type="text" id="expenseName" placeholder="Example: Milk, Petrol, Gym fees" required />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Amount (₹)
+              <input type="number" id="expenseAmount" min="1" placeholder="100" required />
+            </label>
+            <label>
+              Date
+              <input type="date" id="expenseDate" required />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Category
+              <select id="expenseCategory" required>
+                <option value="">Select category</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="expenseType" required>
+                <option value="Need">Need</option>
+                <option value="Want">Want</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Note / Shop / Reason
+            <textarea id="expenseNote" rows="3" placeholder="Optional details"></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn full-width">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="card decision-card reveal" id="smartCheck">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Smart Tool</p>
+            <h2>Before Spending Check</h2>
+          </div>
+        </div>
+        <p class="muted">This checks budget impact, category history, saving risk, days left, and whether the purchase is a need or want.</p>
+        <div class="smart-grid">
+          <input type="text" id="checkName" placeholder="What do you want to buy?" />
+          <input type="number" id="checkAmount" min="1" placeholder="Amount ₹" />
+          <select id="checkCategory"></select>
+          <select id="checkType">
+            <option value="Need">Need</option>
+            <option value="Want">Want</option>
+          </select>
+          <button id="checkBtn" class="secondary-btn smart-btn">Analyze Spend</button>
+        </div>
+        <div id="decisionBox" class="decision-box">Your smart spending advice will appear here.</div>
+
+        <div class="chart-box">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid bottom-grid">
+      <div class="card reveal">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Recent Expenses</h2>
+          </div>
+          <button id="clearAllBtn" class="danger-btn">Clear All</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expenseTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card report-card reveal">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Monthly Report</p>
+            <h2>Money Insights</h2>
+          </div>
+        </div>
+        <div id="reportBox" class="report-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed by <strong>Raj Joshi</strong> • Built for smarter student savings</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
